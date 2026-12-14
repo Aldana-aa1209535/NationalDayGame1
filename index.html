@@ -120,7 +120,9 @@
             position: relative;
             overflow: hidden;
         }
-        /* تصميم شاشة البداية الاحتفالي والمميز */
+        /* -------------------------------------------------------------
+           تصميم شاشة البداية الاحتفالي والمميز
+           ------------------------------------------------------------- */
         .welcome-hero {
             position: relative;
             background: radial-gradient(circle at top center, rgba(138, 21, 56, 0.05), transparent 70%),
@@ -764,7 +766,7 @@
 <body>
     <header>
         <div class="header-brand">
-            <img src="images/شعار-اليوم-الوطني.webp" alt="شعار اليوم الوطني" onerror="this.style.display='none'">
+            <img src="images/شعار-اليوم-الوطني.webp" alt="شعار اليوم الوطني" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='شعار-اليوم-الوطني.webp';}else{this.style.display='none';}">
             <div class="header-titles">
                 <h1>فعاليات اليوم الوطني لدولة قطر</h1>
                 <span>18 ديسمبر • أنتم ذخر الوطن</span>
@@ -783,10 +785,10 @@
             <div class="corner-ornament corner-br">❖</div>
             <div class="logos-container">
                 <div class="logo-frame">
-                    <img src="images/شعار-اليوم-الوطني.webp" alt="شعار اليوم الوطني" onerror="this.parentElement.style.display='none'">
+                    <img src="images/شعار-اليوم-الوطني.webp" alt="شعار اليوم الوطني" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='شعار-اليوم-الوطني.webp';}else{this.parentElement.style.display='none';}">
                 </div>
                 <div class="logo-frame">
-                    <img src="images/ND_logo.jpg" alt="زخرفة وشعار اليوم الوطني" onerror="this.parentElement.style.display='none'">
+                    <img src="images/ND_logo.jpg" alt="زخرفة وشعار اليوم الوطني" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='ND_logo.jpg';}else{this.parentElement.style.display='none';}">
                 </div>
             </div>
             <div class="slogan-badge-wrap">
@@ -902,7 +904,7 @@
         </div>
         <!-- 3. شاشة النتائج النهائية -->
         <div id="resultsScreen" class="card welcome-hero hidden">
-            <img src="images/شعار-اليوم-الوطني.webp" alt="شعار اليوم الوطني" style="max-height: 110px; margin-bottom: 14px;" onerror="this.style.display='none'">
+            <img src="images/شعار-اليوم-الوطني.webp" alt="شعار اليوم الوطني" style="max-height: 110px; margin-bottom: 14px;" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='شعار-اليوم-الوطني.webp';}else{this.style.display='none';}">
             <h2 style="font-size: 2.2rem; color: var(--maroon); margin-bottom: 10px;">🎉 النتائج النهائية وتتويج الفائزين 🎉</h2>
             <p style="font-size: 1.15rem; color: var(--gray-text); margin-bottom: 24px;">دام عزك يا قطر — أنتم ذخر الوطن وعماد تميزه</p>
             <div id="finalRankingBox" style="max-width: 620px; margin: 0 auto 25px; text-align: right;"></div>
@@ -947,3 +949,762 @@
                     correct: "1971م",
                     wrong: ["1968م", "1982م", "1965م"]
                 },
+                {
+                    category: "متاحف قطرية",
+                    q: "من أي ظاهرة طبيعية وصخرية في الصحراء القطرية استُوحي تصميم متحف قطر الوطني؟",
+                    correct: "وردة الصحراء الكريستالية",
+                    wrong: ["كثبان سيلين", "أشجار القرم", "صدفة اللؤلؤ"]
+                },
+                {
+                    category: "آثار وتراث",
+                    q: "ما اسم القلعة القطرية التاريخية المدرجة على قائمة التراث العالمي لمنظمة اليونسكو؟",
+                    correct: "قلعة الزبارة",
+                    wrong: ["قلعة الكوت", "برج برزان", "قلعة الثقب"]
+                },
+                {
+                    category: "إنجازات هندسية",
+                    q: "ما اسم الملعب المونديالي المبتكر بالدوحة الذي بُني من حاويات الشحن البحري القابلة للتفكيك؟",
+                    correct: "استاد 974",
+                    wrong: ["استاد الثمامة", "استاد المدينة التعليمية", "استاد لوسيل"]
+                },
+                {
+                    category: "البيئة القطرية",
+                    q: "ما هي الشجرة القطرية التراثية التي اتخذتها مؤسسة قطر شعاراً لها دلالةً على العطاء والثبات؟",
+                    correct: "شجرة السدرة",
+                    wrong: ["شجرة السمر", "شجرة الغاف", "شجرة العوسج"]
+                },
+                {
+                    category: "تراث واقتصاد الأجداد",
+                    q: "ما هي المهنة البحرية الرئيسية التي شكّلت عصب الاقتصاد القطري قديماً قبل النفط؟",
+                    correct: "الغوص واستخراج اللؤلؤ",
+                    wrong: ["صناعة الفخار", "تجارة البهارات", "صناعة الحبال"]
+                },
+                {
+                    category: "الحياة الفطرية في قطر",
+                    q: "ما هو الحيوان البري العربي الأصيل الذي يُعد رمزاً وطنياً لقطر وشعاراً لخطوطها الجوية؟",
+                    correct: "المها العربي (الوضيحي)",
+                    wrong: ["غزال الريم", "الفهد الصياد", "الوشق الصحراوي"]
+                },
+                {
+                    category: "معالم العاصمة الدوحة",
+                    q: "ما هو اسم السوق الشعبي والتراثي الأشهر الذي يعود تاريخه لأكثر من قرن في وسط الدوحة؟",
+                    correct: "سوق واقف",
+                    wrong: ["سوق القيصرية", "سوق الحراج", "سوق العلي"]
+                },
+                {
+                    category: "غابات طبيعية في قطر",
+                    q: "أين تقع الغابات البحرية الشهيرة بأشجار القرم (المانجروف) وقنواتها المائية شمال شرق قطر؟",
+                    correct: "منطقة الذخيرة",
+                    wrong: ["منطقة الوكرة", "منطقة زكريت", "منطقة الرويس"]
+                },
+                {
+                    category: "صروح ثقافية",
+                    q: "ما اسم الحي الثقافي بالدوحة المطل على الخليج والذي يحتضن المسارح والمعارض التراثية؟",
+                    correct: "كتارا (Katara)",
+                    wrong: ["مشيرب", "مدينة لوسيل", "سوق الوكرة"]
+                },
+                {
+                    category: "معارك تاريخية",
+                    q: "في أي معركة بطولية تاريخية عام 1893م انتصر الشيخ جاسم بن محمد بن ثاني وأثبت سيادة قطر؟",
+                    correct: "معركة الوجبة",
+                    wrong: ["معركة الزبارة", "معركة خنور", "معركة دامسة"]
+                },
+                {
+                    category: "تاريخ قطر الحديث",
+                    q: "في أي مدينة ساحلية قطرية تم تصدير أول شحنة نفط بحري من قطر عام 1949م؟",
+                    correct: "مسيعيد",
+                    wrong: ["الرويس", "الخور", "الوكرة"]
+                },
+                {
+                    category: "جزر قطر",
+                    q: "ما هي الجزيرة القطرية الشهيرة تاريخياً بإنتاج الصبغ الأرجواني في العصور القديمة؟",
+                    correct: "جزيرة بن غنام (الأرجوانية)",
+                    wrong: ["جزيرة السافلية", "جزيرة العالية", "جزيرة حالول"]
+                },
+                {
+                    category: "أبراج تاريخية",
+                    q: "ما هي الأبراج التراثية الشهيرة في منطقة أم صلال محمد والتي بنيت كأبراج مراقبة في أواخر القرن 19؟",
+                    correct: "أبراج برزان",
+                    wrong: ["أبراج لوسيل", "أبراج الدفنة", "أبراج الكوت"]
+                },
+                {
+                    category: "إنجازات رياضية",
+                    q: "في أي عام استضافت دولة قطر دورة الألعاب الآسيوية التاريخية لأول مرة في المنطقة؟",
+                    correct: "2006م",
+                    wrong: ["2010م", "2000م", "2014م"]
+                },
+                {
+                    category: "مكتبات وصروح علمية",
+                    q: "ما هي المكتبة الوطنية الحديثة ذات التصميم المبتكر كصفحات كتاب مفتوح في المدينة التعليمية؟",
+                    correct: "مكتبة قطر الوطنية",
+                    wrong: ["مكتبة الدوحة المركزية", "دار الكتب القطرية", "مكتبة كتارا العامة"]
+                },
+                {
+                    category: "العمارة المستدامة",
+                    q: "ما اسم المشروع الرائد في وسط الدوحة الذي يُعد أول مشروع تجديد مستدام لوسط مدينة في العالم؟",
+                    correct: "مشيرب قلب الدوحة",
+                    wrong: ["مدينة لوسيل", "جزيرة اللؤلؤة", "الخليج الغربي"]
+                }
+            ],
+            2: [
+                {
+                    category: "تحدي الصورة المقربة 🔍 • طبيعة قطر",
+                    q: "ما هو هذا المعلم الطبيعي الخلاب في جنوب قطر حيث تعانق كثبان الرمال مياه البحر وتعد محمية طبيعية عالمية؟",
+                    img: "images/خور العديد.jpg",
+                    correct: "خور العديد (البحر الداخلي)",
+                    wrong: ["شاطئ سيلين", "فويرط", "شاطئ الذخيرة"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • بيئة وسياحة قطر",
+                    q: "ما هي هذه الغابة والمحمية الطبيعية البحرية في الذخيرة الشهيرة بقنوات الكاياك وخضرتها؟",
+                    img: "images/مانجروف.webp",
+                    correct: "جزيرة القرم (المانجروف)",
+                    wrong: ["جزيرة بن غنام (الأرجوانية)", "جزيرة السافلية", "شاطئ سيلين"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • معالم التسوق والترفيه",
+                    q: "ما هو هذا المجمع التجاري الشهير بالدوحة المصمم بطراز مدينة البندقية الإيطالية مع قنوات الجندول المائية؟",
+                    img: "images/فيلاجيو.jpg",
+                    correct: "مجمع فيلاجيو مول (Villaggio)",
+                    wrong: ["قطر مول", "دوحة فيستيفال سيتي", "سيتي سنتر الدوحة"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • الصروح الأكاديمية",
+                    q: "ما هو هذا الصرح التعليمي والجامعي الوطني الرائد الذي تأسس عام 1977 وتتميز مبانيه بأبراج الرياح والزخارف المعمارية الأصيلة؟",
+                    img: "images/جامعة قطر.jpg",
+                    correct: "جامعة قطر (جامعة الأمة)",
+                    wrong: ["المدينة التعليمية", "جامعة حمد بن خليفة", "كلية المجتمع في قطر"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • ملاعب مونديال قطر",
+                    q: "ما هو هذا الاستاد المونديالي الأيقوني في مدينة الخور المستوحى تصميمه المعماري الخارجي من «بيت الشعر» التراثي؟",
+                    img: "images/ستاد البيت.jpg",
+                    correct: "استاد البيت (مدينة الخور)",
+                    wrong: ["استاد لوسيل", "استاد الجنوب", "استاد الثمامة"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • قلاع وتاريخ قطر",
+                    q: "ما هي هذه القلعة التاريخية الأثرية في شمال غرب قطر والمدرجة رسمياً على قائمة اليونسكو للتراث الإنساني؟",
+                    img: "images/الزبارة.jpg",
+                    correct: "قلعة الزبارة التاريخية",
+                    wrong: ["قلعة الكوت", "قلعة الوجبة", "أبراج برزان"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • الناقل الوطني الرسمي",
+                    q: "ما هي هذه العلامة الوطنية الرائدة الحائزة على جوائز أفضل طيران في العالم وشعارها رأس المها العربي العنابي؟",
+                    img: "images/الجوية القطرية.jpg",
+                    correct: "الخطوط الجوية القطرية (Qatar Airways)",
+                    wrong: ["طيران الخليج", "مطار حمد الدولي", "المها للطيران"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • طيور وبيئة قطر",
+                    q: "ما هو هذا الطائر البري الصحراوي الأصيل المرتبط بموسم الصيد والمقناص في البيئة والتراث القطري؟",
+                    img: "images/habara.jpg",
+                    correct: "طائر الحبارى",
+                    wrong: ["طائر النعام الصحراوي", "طائر الفلامنجو", "طائر الكروان الصخري"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • تراث الصقارة",
+                    q: "ما هو هذا الطائر الجارح الأبيض المهيب الذي يجسد رمز الشموخ والأصالة في تراث المقناص القطري؟",
+                    img: "images/falcon.jpg",
+                    correct: "الصقر الحر (الجير الأبيض)",
+                    wrong: ["صقر الشاهين", "عقاب السهوب", "الباشق"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • متاحف الدوحة",
+                    q: "ما هو هذا الصرح الثقافي العالمي الواقع في ميناء الدوحة وصممه المعماري العالمي (آي إم بي)؟",
+                    img: "images/islamicArtMuseum.jpg",
+                    correct: "متحف الفن الإسلامي بالدوحة",
+                    wrong: ["متحف قطر الوطني", "متحف الشيخ فيصل بن قاسم", "متحف السلاح التراثي"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • عمارة الدوحة",
+                    q: "ما اسم هذه التحفة المعمارية العالمية على كورنيش الدوحة المستوحاة من تكوينات (وردة الصحراء)؟",
+                    img: "images/nationalMuseum.jpeg",
+                    correct: "متحف قطر الوطني",
+                    wrong: ["متحف الفن الإسلامي", "مكتبة قطر الوطنية", "مركز قطر الوطني للمؤتمرات"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • معالم أسباير",
+                    q: "ما هو هذا البرج البانورامي الشهير في المدينة الرياضية بأسباير زون والذي احتضن شعلة آسياد 2006؟",
+                    img: "images/torch.jpg",
+                    correct: "برج الشعلة (The Torch)",
+                    wrong: ["برج لوسيل التجاري", "برج الدوحة الدائري", "برج برزان التاريخي"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • أفق العاصمة",
+                    q: "ما هي منطقة ناطحات السحاب المضيئة والأبراج الحديثة المطلة على كورنيش العاصمة الدوحة؟",
+                    img: "images/towers.jpg",
+                    correct: "أبراج منطقة الدفنة (الخليج الغربي)",
+                    wrong: ["أبراج جزيرة اللؤلؤة", "أبراج مارينا لوسيل", "مشيرب قلب الدوحة"]
+                },
+                {
+                    category: "تحدي الصورة المقربة 🔍 • مدينة المستقبل لوسيل",
+                    q: "ما هي هذه الأبراج الهلالية المزدوجة في مدينة لوسيل المستوحاة من السيفين في الشعار الوطني لقطر؟",
+                    img: "images/lusail.webp",
+                    correct: "أبراج كتارا في مدينة لوسيل",
+                    wrong: ["أبراج الفردان باللؤلؤة", "برج الشعلة بأسباير", "أبراج الدفنة بكورنيش الدوحة"]
+                }
+            ],
+            3: [
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« اللي يبي الدح، لا يقول ______ »",
+                    correct: "أح",
+                    wrong: ["لا", "تعب", "باكر"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« مد رجولك على قد ______ »",
+                    correct: "لحافك",
+                    wrong: ["دارك", "فراشك", "خطوتك"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« الطول طول نخلة، والعقل عقل ______ »",
+                    correct: "صخلة",
+                    wrong: ["نملة", "طفلة", "نحلة"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« اللي في الجدر يطلعه ______ »",
+                    correct: "الملاس",
+                    wrong: ["الطباخ", "النار", "المغرفة"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« إذا حجت البقر على ______ »",
+                    correct: "قرونها",
+                    wrong: ["رجولها", "عيونها", "ظهورها"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« حلاة الثوب رقعته ______ »",
+                    correct: "منه وفيه",
+                    wrong: ["جديدة عليه", "من الحرير", "على كمه"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« كل تأخيرة وفيها ______ »",
+                    correct: "خيرة",
+                    wrong: ["حيرة", "سيرة", "ديرة"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« الصديق وقت ______ »",
+                    correct: "الضيق",
+                    wrong: ["الفريق", "الطريق", "الرفيق"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« ما يمدح السوق إلا من ______ فيه »",
+                    correct: "ربح",
+                    wrong: ["جلس", "شترى", "مشى"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« سمك في ماي، لا تشتري ولا ______ »",
+                    correct: "تبيع",
+                    wrong: ["تصيد", "تاكل", "تشوف"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« من بغى شي، صبر على ______ »",
+                    correct: "مرّه",
+                    wrong: ["حره", "طوله", "برده"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« اللي ما يطول العنب، حامضٍ عنه ______ »",
+                    correct: "يقول",
+                    wrong: ["يذوق", "يشوف", "يبوق"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« الحي يحييك، والميت يزيدك ______ »",
+                    correct: "غبن",
+                    wrong: ["حزن", "هم", "تعب"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« لو كان فيه خير، ما رماه ______ »",
+                    correct: "الطير",
+                    wrong: ["السيل", "البحر", "الصقر"]
+                },
+                {
+                    category: "أكمل المثل الشعبي القطري 📜",
+                    q: "« أعور ويناقر، وأعمى ويطالع في ______ »",
+                    correct: "السما",
+                    wrong: ["القمر", "النجوم", "الشمس"]
+                }
+            ]
+        };
+
+        const STAGE_QUESTIONS_CONFIG = {
+            1: 4,
+            2: 2,
+            3: 3
+        };
+        let remainingPool = { 1: [], 2: [], 3: [] };
+        let players = [];
+        let currentPlayerIndex = 0;
+        let currentStage = 1;
+        let remainingAttempts = 2;
+        let currentQuestion = null;
+        let questionResolved = false;
+
+        function prepareShuffledPools() {
+            for (let stg = 1; stg <= 3; stg++) {
+                remainingPool[stg] = rawQuestionsBank[stg].map(item => {
+                    const allOpts = [item.correct, ...item.wrong];
+                    for (let i = allOpts.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [allOpts[i], allOpts[j]] = [allOpts[j], allOpts[i]];
+                    }
+                    const correctIndex = allOpts.indexOf(item.correct);
+                    return {
+                        category: item.category,
+                        q: item.q,
+                        img: item.img || null,
+                        options: allOpts,
+                        correctIndex: correctIndex
+                    };
+                });
+            }
+        }
+
+        function initPlayerCountSelect() {
+            const select = document.getElementById('playerCountSelect');
+            select.innerHTML = '';
+            for (let i = 1; i <= 20; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = i === 1 ? 'مشارك واحد (1)' : (i === 2 ? 'مشاركان (2)' : `${i} مشاركين`);
+                if (i === 5) opt.selected = true;
+                select.appendChild(opt);
+            }
+            renderPlayerInputs();
+        }
+
+        function renderPlayerInputs() {
+            const count = parseInt(document.getElementById('playerCountSelect').value);
+            const container = document.getElementById('playersInputsContainer');
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                container.innerHTML += `
+                    <div class="player-input-box">
+                        <label>المشارك رقم (${i + 1}):</label>
+                        <input type="text" id="playerNameInput_${i}" placeholder="أدخل اسم المتسابق ${i + 1}" value="المشارك ${i + 1}">
+                    </div>
+                `;
+            }
+        }
+
+        function startGame() {
+            const count = parseInt(document.getElementById('playerCountSelect').value);
+            players = [];
+            for (let i = 0; i < count; i++) {
+                const inputVal = document.getElementById(`playerNameInput_${i}`).value.trim();
+                players.push({
+                    name: inputVal || `المشارك ${i + 1}`,
+                    score: 0,
+                    swapAvailable: true,
+                    stageCounts: { 1: 0, 2: 0, 3: 0 }
+                });
+            }
+            prepareShuffledPools();
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            currentStage = 1;
+            currentPlayerIndex = 0;
+            updateStageTabsUI();
+            renderScoreboard();
+            loadRandomQuestion();
+        }
+
+        function renderScoreboard() {
+            const board = document.getElementById('scoreboard');
+            board.innerHTML = '';
+            const targetQuestions = STAGE_QUESTIONS_CONFIG[currentStage];
+            players.forEach((player, idx) => {
+                const isTurn = idx === currentPlayerIndex;
+                const completed = player.stageCounts[currentStage];
+                board.innerHTML += `
+                    <div class="player-card ${isTurn ? 'active-turn' : ''}">
+                        <div class="player-name" title="${player.name}">${player.name}</div>
+                        <div class="player-score">${player.score} <span style="font-size:0.75rem;">نقطة</span></div>
+                        <div class="player-progress">المرحلة: (${completed}/${targetQuestions})</div>
+                        <div class="player-badges">
+                            <span class="badge ${player.swapAvailable ? '' : 'used'}">
+                                🔀 تبديل: ${player.swapAvailable ? 'متاح' : 'مستهلك'}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            });
+            const currPlayer = players[currentPlayerIndex];
+            document.getElementById('currentPlayerLabel').textContent = currPlayer.name;
+            document.getElementById('playerStageQuestionProgress').textContent = 
+                `[السؤال ${currPlayer.stageCounts[currentStage] + 1} من ${targetQuestions}]`;
+            updateSwapButtonState();
+        }
+
+        function updateStageTabsUI() {
+            for (let i = 1; i <= 3; i++) {
+                const tab = document.getElementById(`stageBtn${i}`);
+                if (tab) tab.classList.toggle('active', i === currentStage);
+            }
+        }
+
+        function updateSwapButtonState() {
+            const swapBtn = document.getElementById('swapBtn');
+            const currentPlayer = players[currentPlayerIndex];
+            if (currentPlayer.swapAvailable && !questionResolved) {
+                swapBtn.disabled = false;
+                swapBtn.textContent = "🔀 تبديل السؤال (متاح لك مرة واحدة)";
+            } else {
+                swapBtn.disabled = true;
+                swapBtn.textContent = currentPlayer.swapAvailable
+                    ? "🔀 تبديل السؤال"
+                    : "🔀 استنفدت فرصة التبديل";
+            }
+        }
+
+        function updateAttemptsUI() {
+            const label = document.getElementById('attemptsLabel');
+            const hearts = "❤️".repeat(remainingAttempts) + "🤍".repeat(2 - remainingAttempts);
+            label.innerHTML = `محاولاتك للسؤال: ${hearts} (${remainingAttempts}/2)`;
+        }
+
+        function loadRandomQuestion() {
+            let pool = remainingPool[currentStage];
+            if (pool.length === 0) {
+                prepareShuffledPools();
+                pool = remainingPool[currentStage];
+            }
+            questionResolved = false;
+            remainingAttempts = 2;
+            updateAttemptsUI();
+            const randomIndex = Math.floor(Math.random() * pool.length);
+            currentQuestion = pool.splice(randomIndex, 1)[0];
+            renderQuestionData();
+        }
+
+        function renderQuestionData() {
+            document.getElementById('questionCategoryTag').textContent = currentQuestion.category;
+            document.getElementById('questionText').textContent = currentQuestion.q;
+            const zoomBox = document.getElementById('zoomImageBox');
+            const zoomImg = document.getElementById('zoomImageElement');
+            const unzoomBtn = document.getElementById('unzoomBtn');
+            if (currentStage === 2 && currentQuestion.img) {
+                zoomBox.classList.add('no-transition');
+                zoomBox.classList.remove('hidden', 'revealed');
+                zoomBox.classList.add('zoomed');
+                const rawPath = currentQuestion.img;
+                const fileOnly = rawPath.replace(/^images\//, '');
+                const pathsToTry = [
+                    encodeURI('images/' + fileOnly),
+                    'images/' + fileOnly,
+                    encodeURI(fileOnly),
+                    fileOnly
+                ];
+                let tryIdx = 0;
+                zoomImg.onerror = function() {
+                    tryIdx++;
+                    if (tryIdx < pathsToTry.length) {
+                        zoomImg.src = pathsToTry[tryIdx];
+                    } else {
+                        zoomImg.onerror = null;
+                        zoomImg.alt = 'صورة المعلم القطري (' + fileOnly + ')';
+                    }
+                };
+                zoomImg.src = pathsToTry[0];
+                setTimeout(() => {
+                    zoomBox.classList.remove('no-transition');
+                }, 50);
+                unzoomBtn.classList.remove('hidden');
+            } else {
+                zoomBox.classList.add('hidden');
+                unzoomBtn.classList.add('hidden');
+            }
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            currentQuestion.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `
+                    <span style="background:var(--maroon);color:#fff;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-size:0.95rem;">
+                        ${letters[idx]}
+                    </span> 
+                    <span>${optText}</span>
+                `;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+            document.getElementById('feedbackMessage').style.display = 'none';
+            updateSwapButtonState();
+        }
+
+        function openAnswerPopup(type, title, desc, icon, btnText = 'متابعة', onBtnClick = closeAnswerPopup) {
+            const modal = document.getElementById('answerPopupModal');
+            const box = document.getElementById('modalBox');
+            box.className = 'modal-content type-' + type;
+            document.getElementById('modalIcon').textContent = icon;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalTitle').style.color = 
+                type === 'correct' ? 'var(--success)' : 
+                (type === 'wrong' ? '#b45309' : 
+                (type === 'stage' ? 'var(--maroon)' : 'var(--danger)'));
+            document.getElementById('modalDesc').innerHTML = desc;
+            const actionBtn = document.getElementById('modalActionBtn');
+            actionBtn.textContent = btnText;
+            actionBtn.onclick = () => {
+                closeAnswerPopup();
+                if (typeof onBtnClick === 'function') onBtnClick();
+            };
+            modal.classList.add('active');
+        }
+
+        function closeAnswerPopup() {
+            document.getElementById('answerPopupModal').classList.remove('active');
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            if (questionResolved) return;
+            const fb = document.getElementById('feedbackMessage');
+            fb.style.display = 'block';
+            if (selectedIndex === currentQuestion.correctIndex) {
+                btnElement.classList.add('correct');
+                questionResolved = true;
+                const pointsEarned = remainingAttempts === 2 ? 10 : 5;
+                players[currentPlayerIndex].score += pointsEarned;
+                players[currentPlayerIndex].stageCounts[currentStage]++;
+                fb.style.background = '#dcfce7';
+                fb.style.color = '#14532d';
+                fb.innerHTML = `✅ إجابة صحيحة وممتازة يا <strong>${players[currentPlayerIndex].name}</strong>! أحرزت (+${pointsEarned} نقاط).`;
+                if (currentStage === 2) {
+                    const zoomBox = document.getElementById('zoomImageBox');
+                    zoomBox.classList.remove('zoomed');
+                    zoomBox.classList.add('revealed');
+                }
+                disableAllOptions();
+                renderScoreboard();
+                openAnswerPopup(
+                    'correct',
+                    'إجابة صحيحة وموفقة! 👏',
+                    `كفو يا <strong>${players[currentPlayerIndex].name}</strong>! أحرزت <strong>+${pointsEarned} نقاط</strong> في رصيدك.`,
+                    '🌟',
+                    'المتسابق التالي ⬅️',
+                    () => proceedToNextPlayerTurn()
+                );
+            } else {
+                btnElement.classList.add('wrong');
+                btnElement.disabled = true;
+                remainingAttempts--;
+                updateAttemptsUI();
+                if (remainingAttempts > 0) {
+                    fb.style.background = '#fef3c7';
+                    fb.style.color = '#92400e';
+                    fb.innerHTML = `⚠️ إجابة غير صحيحة! تتبقى لـ <strong>${players[currentPlayerIndex].name}</strong> محاولة ثانية وأخيرة.`;
+                    openAnswerPopup(
+                        'wrong',
+                        'إجابة خاطئة! ⚠️',
+                        `الإجابة غير صحيحة يا <strong>${players[currentPlayerIndex].name}</strong>.<br>تتبقى لك <strong>محاولة واحدة أخيرة</strong> للتعويض أو تبديل السؤال إن كان متاحاً!`,
+                        '🧐',
+                        'حاول ثانية'
+                    );
+                } else {
+                    // احتساب السؤال على المتسابق الحالي لعدم تجاوزه نصاب الأسئلة
+                    players[currentPlayerIndex].stageCounts[currentStage]++;
+                    renderScoreboard();
+                    // تمرير نفس السؤال إلى المتسابق التالي مع محاولتين جديدتين
+                    passQuestionToNextPlayer();
+                }
+            }
+        }
+
+        // دالة تمرير السؤال نفسه للمتسابق التالي
+        function passQuestionToNextPlayer() {
+            const previousPlayerName = players[currentPlayerIndex].name;
+            // تحديد المتسابق التالي الذي لم يكمل نصابه
+            const targetQuestions = STAGE_QUESTIONS_CONFIG[currentStage];
+            let nextIndex = (currentPlayerIndex + 1) % players.length;
+            let counter = 0;
+            while (players[nextIndex].stageCounts[currentStage] >= targetQuestions && counter < players.length) {
+                nextIndex = (nextIndex + 1) % players.length;
+                counter++;
+            }
+            currentPlayerIndex = nextIndex;
+            const nextPlayer = players[currentPlayerIndex];
+            // إعادة ضبط المحاولات للمتسابق الجديد لنفس السؤال
+            remainingAttempts = 2;
+            questionResolved = false;
+            updateAttemptsUI();
+            renderScoreboard();
+            // عرض شريط التنبيه بالتمرير
+            const passBanner = document.getElementById('turnNoticeBanner');
+            passBanner.classList.remove('hidden');
+            passBanner.innerHTML = `<span>🔄 انتقل نفس السؤال الآن إلى <strong>${nextPlayer.name}</strong> بعد استنفاد محاولات (${previousPlayerName})!</span>`;
+            const fb = document.getElementById('feedbackMessage');
+            fb.style.display = 'block';
+            fb.style.background = '#fee2e2';
+            fb.style.color = '#991b1b';
+            fb.innerHTML = `❌ انتهت محاولات <strong>${previousPlayerName}</strong>! انتقل نفس السؤال الآن إلى <strong>${nextPlayer.name}</strong> ولديه (2/2) محاولات.`;
+            // إبقاء الخيارات الخاطئة السابقة معطلة، والسماح للمتسابق الجديد باختيار بقية الخيارات
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                if (!btn.classList.contains('wrong')) {
+                    btn.disabled = false;
+                }
+            });
+            updateSwapButtonState();
+            // فتح نافذة البوب اب للإعلان عن انتقال السؤال
+            openAnswerPopup(
+                'failed',
+                'انتقال السؤال! 🔁',
+                `استنفد <strong>${previousPlayerName}</strong> محاولتيه دون إجابة صحيحة.<br>انتقلت الفرصة لنفس السؤال إلى <strong>${nextPlayer.name}</strong> بمحاولتين جديدتين!`,
+                '🔄',
+                'جاهز يا ' + nextPlayer.name
+            );
+        }
+
+        function disableAllOptions() {
+            document.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true);
+        }
+
+        function swapQuestion() {
+            const currentPlayer = players[currentPlayerIndex];
+            if (!currentPlayer.swapAvailable || questionResolved) return;
+            currentPlayer.swapAvailable = false;
+            renderScoreboard();
+            loadRandomQuestion();
+            const fb = document.getElementById('feedbackMessage');
+            fb.style.display = 'block';
+            fb.style.background = '#e0f2fe';
+            fb.style.color = '#075985';
+            fb.innerHTML = `🔀 تم استبدال السؤال بنجاح لـ <strong>${currentPlayer.name}</strong> وإعادة المحاولات كاملة (2/2).`;
+        }
+
+        function toggleZoomReveal() {
+            const zoomBox = document.getElementById('zoomImageBox');
+            const unzoomBtn = document.getElementById('unzoomBtn');
+            if (zoomBox.classList.contains('revealed')) {
+                zoomBox.classList.remove('revealed');
+                zoomBox.classList.add('zoomed');
+                unzoomBtn.textContent = '👁️ كشف الصورة كاملة';
+            } else {
+                zoomBox.classList.remove('zoomed');
+                zoomBox.classList.add('revealed');
+                unzoomBtn.textContent = '🔍 إعادة تقريب الصورة';
+            }
+        }
+
+        function isCurrentStageComplete() {
+            const targetQuestions = STAGE_QUESTIONS_CONFIG[currentStage];
+            return players.every(p => p.stageCounts[currentStage] >= targetQuestions);
+        }
+
+        function proceedToNextPlayerTurn() {
+            const passBanner = document.getElementById('turnNoticeBanner');
+            passBanner.classList.add('hidden');
+            if (isCurrentStageComplete()) {
+                handleStageCompletion();
+                return;
+            }
+            const targetQuestions = STAGE_QUESTIONS_CONFIG[currentStage];
+            let nextIndex = (currentPlayerIndex + 1) % players.length;
+            let counter = 0;
+            while (players[nextIndex].stageCounts[currentStage] >= targetQuestions && counter < players.length) {
+                nextIndex = (nextIndex + 1) % players.length;
+                counter++;
+            }
+            currentPlayerIndex = nextIndex;
+            renderScoreboard();
+            loadRandomQuestion();
+        }
+
+        function handleStageCompletion() {
+            const activeSection = document.getElementById('activeQuestionSection');
+            const transCard = document.getElementById('stageTransitionCard');
+            const transTitle = document.getElementById('stageTransitionTitle');
+            const transDesc = document.getElementById('stageTransitionDesc');
+            const transBtn = document.getElementById('stageTransitionBtn');
+            activeSection.classList.add('hidden');
+            transCard.classList.remove('hidden');
+            if (currentStage === 1) {
+                transTitle.textContent = "🎉 اكتملت المرحلة الأولى بنجاح!";
+                transDesc.textContent = "أنهى جميع المشاركين 4 أسئلة في تاريخ وحقائق قطر. استعدوا للمرحلة الثانية: (تحدي الصورة المقربة - سؤالان لكل متسابق)!";
+                transBtn.textContent = "الانتقال إلى المرحلة الثانية 🔍";
+                transBtn.onclick = () => advanceToStage(2);
+                openAnswerPopup(
+                    'stage',
+                    'اكتملت المرحلة الأولى! 👏',
+                    'أنهى جميع المتسابقين 4 أسئلة في تاريخ قطر.<br>حان وقت الانتقال إلى <strong>المرحلة الثانية (تحدي الصور المقربة)</strong>!',
+                    '🌟',
+                    'بدء المرحلة 2 🚀',
+                    () => advanceToStage(2)
+                );
+            } else if (currentStage === 2) {
+                transTitle.textContent = "🎉 اكتملت المرحلة الثانية بنجاح!";
+                transDesc.textContent = "أنهى جميع المشاركين سؤالين في معالم ورموز قطر. حان وقت المرحلة الحاسمة: (أكمل المثل الشعبي - 3 أسئلة لكل متسابق)!";
+                transBtn.textContent = "الانتقال إلى المرحلة الثالثة 📜";
+                transBtn.onclick = () => advanceToStage(3);
+                openAnswerPopup(
+                    'stage',
+                    'اكتملت المرحلة الثانية! 👏',
+                    'أنهى جميع المتسابقين تحدي الصور.<br>ننتقل الآن إلى المرحلة النهائية والحاسمة: <strong>(أكمل المثل الشعبي القطري)</strong>!',
+                    '🏆',
+                    'بدء المرحلة 3 🚀',
+                    () => advanceToStage(3)
+                );
+            } else if (currentStage === 3) {
+                transTitle.textContent = "🏆 اكتملت جميع مراحل المسابقة!";
+                transDesc.textContent = "أبدع جميع المشاركين في مراحل المسابقة الثلاث. دعونا نستعرض لوحة الشرف وإعلان الفائزين!";
+                transBtn.textContent = "استعراض النتائج والتتويج 🥇";
+                transBtn.onclick = showFinalResults;
+                openAnswerPopup(
+                    'stage',
+                    'ختام المسابقة! 🎊',
+                    'اكتملت كافة مراحل مسابقة اليوم الوطني بنجاح باهر.<br>فلنكتشف معاً من حصد المركز الأول وتوج بطلاً للمسابقة!',
+                    '👑',
+                    'إعلان الفائزين 🏆',
+                    showFinalResults
+                );
+            }
+        }
+
+        function advanceToStage(newStage) {
+            currentStage = newStage;
+            currentPlayerIndex = 0;
+            document.getElementById('stageTransitionCard').classList.add('hidden');
+            document.getElementById('activeQuestionSection').classList.remove('hidden');
+            updateStageTabsUI();
+            renderScoreboard();
+            loadRandomQuestion();
+        }
+
+        function showFinalResults() {
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+            const sortedPlayers = [...players].sort((a, b) => b.score - a.score);
+            const box = document.getElementById('finalRankingBox');
+            box.innerHTML = '';
+            const medals = ['🥇 المركز الأول (البطل)', '🥈 المركز الثاني', '🥉 المركز الثالث'];
+            sortedPlayers.forEach((p, i) => {
+                const medalTitle = medals[i] || `المركز رقم (${i + 1})`;
+                box.innerHTML += `
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:${i===0 ? '#fdf2f4' : '#f3f4f6'}; border:2px solid ${i===0 ? 'var(--maroon)' : '#d1d5db'}; padding:14px 20px; border-radius:14px; margin-bottom:10px; box-shadow: 0 3px 8px rgba(0,0,0,0.03);">
+                        <div>
+                            <span style="font-weight:900; color:var(--maroon); font-size:1.05rem; margin-left:8px;">${medalTitle}:</span>
+                            <strong style="font-size:1.2rem;">${p.name}</strong>
+                        </div>
+                        <div style="font-size:1.4rem; font-weight:900; color:var(--maroon);">${p.score} نقطة</div>
+                    </div>
+                `;
+            });
+        }
+
+        window.onload = initPlayerCountSelect;
+    </script>
+</body>
+</html>
